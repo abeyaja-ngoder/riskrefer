@@ -1,0 +1,132 @@
+/* Browse-by-topic glass panel (uses category colour variables from styles.css). */
+.topic-panel {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 32px rgba(20, 40, 70, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.topic-title {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  color: inherit;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 720px) {
+  .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1000px) {
+  .topic-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+.topic-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 1rem 0.5rem;
+  border-radius: 16px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.62);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topic-tile:hover,
+.topic-tile:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(20, 40, 70, 0.14);
+}
+
+.topic-tile:focus-visible {
+  outline: 2px solid var(--cat, currentColor);
+  outline-offset: 3px;
+}
+
+.topic-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: var(--cat, currentColor);
+  background: color-mix(in srgb, var(--cat, #888) 14%, white);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat, #888) 28%, white);
+}
+
+.topic-badge .cat-icon {
+  position: static;
+  transform: none;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--cat, currentColor);
+}
+
+.topic-badge svg {
+  width: 34px;
+  height: 34px;
+  stroke: currentColor;
+  fill: none;
+  display: block;
+}
+
+.topic-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.topic-count {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Popular guides: 3 guides per page, pages rotate automatically */
+#popular-list {
+  display: block;
+}
+
+#popular-list .pop-page {
+  display: none;
+  flex-direction: column;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#popular-list .pop-page.is-active {
+  display: flex;
+  animation: popFade 0.5s ease;
+}
+
+#popular-list .pop-page li {
+  margin: 0;
+}
+
+@keyframes popFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #popular-list .pop-page.is-active { animation: none; }
+}
